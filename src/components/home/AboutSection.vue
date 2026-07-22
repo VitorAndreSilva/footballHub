@@ -18,11 +18,11 @@ const cards: Card[] = [
     icon: '/public/images/home/match.svg',
     description: '100+ matches'
   },
-  // {
-  //   id: 4,
-  //   icon: '/public/images/home/shoe.svg',
-  //   description: '10,000+ Players',
-  // },
+  {
+    id: 4,
+    icon: '/public/images/home/shoe.svg',
+    description: '10,000+ Players',
+  },
   // {
   //   id: 5,
   //   icon: '/public/images/home/team.svg',
@@ -72,7 +72,7 @@ h2 p {
 }
 
 .card {
-  margin: 2vw;
+  margin: 1vw 1vw;
   background-color: #f5f5f5;
   padding: 4vw 5vw;
   border-radius: 0.5vw;
