@@ -19,7 +19,7 @@ defineProps<{
         </div>
         <div class="result">
           <p>{{ match.score.fullTime.home }}</p>
-          <p>X</p>
+          <p>-</p>
           <p>{{ match.score.fullTime.away }}</p>
         </div>
         <div class="away">
@@ -60,7 +60,8 @@ defineProps<{
 }
 
 .game img {
-  width: 4rem;
+  max-width: 3rem;
+  min-width: 3rem;
   object-fit: contain;
 }
 
@@ -73,7 +74,7 @@ defineProps<{
 .result p {
   color: #ca0c0c;
   font-weight: bolder;
-  font-size: 1.5rem;
+  font-size: 1.25rem;
   margin: 0 0.25vw;
 }
 

@@ -1,15 +1,16 @@
 <script setup lang="ts">
-//import { onMounted, computed } from 'vue'
 import Banner from '@/components/home/BannerSection.vue'
 import About from '@/components/home/AboutSection.vue';
-import Games from '@/components/home/GamesSection.vue';
+//import Games from '@/components/home/GamesSection.vue';
+import Teams from '@/components/home/TeamsSection.vue';
 </script>
 
 <template>
   <main>
     <Banner />
-    <Games />
+    <!--<Games />-->
     <About />
+    <Teams />
   </main>
 </template>
 <style scoped>
