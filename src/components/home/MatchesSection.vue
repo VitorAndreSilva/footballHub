@@ -10,7 +10,7 @@ onMounted(() => {
 })
 
 const matches = computed(() => {
-    return matchStore.matches.slice(-7).reverse()
+    return matchStore.matches.slice(-10)
 })
 </script>
 <template>
@@ -22,7 +22,7 @@ const matches = computed(() => {
 </template>
 <style scoped>
 .games-section {
-    margin: 1vw 0 1vw 1vw;
+    margin: 1vw 0;
 }
 .games-card {
     display:flex;

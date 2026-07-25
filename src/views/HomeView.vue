@@ -1,16 +1,16 @@
 <script setup lang="ts">
 import Banner from '@/components/home/BannerSection.vue'
 import About from '@/components/home/AboutSection.vue';
-//import Games from '@/components/home/GamesSection.vue';
+import Matches from '@/components/home/MatchesSection.vue';
 import Teams from '@/components/home/TeamsSection.vue';
 </script>
 
 <template>
   <main>
     <Banner />
-    <!--<Games />-->
     <About />
     <Teams />
+    <Matches />
   </main>
 </template>
 <style scoped>

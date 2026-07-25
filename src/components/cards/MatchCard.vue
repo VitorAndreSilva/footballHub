@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import BaseCard from './BaseCard.vue'
 import { type Match } from '@/interfaces/Match.ts'
+import { formatDate, formatHour, isToday } from '@/utils/date.ts';
 
 defineProps<{
   match: Match
@@ -9,23 +10,24 @@ defineProps<{
 <template>
   <BaseCard>
     <div class="match">
-      <div class="head">
-        <p>{{ match.utcDate }}</p>
-      </div>
-      <div class="game">
+      <div class="team">
         <div class="home">
           <img :src="match.homeTeam.crest" alt="Time da casa" />
-          <p>{{ match.homeTeam.name }}</p>
-        </div>
-        <div class="result">
+          <p>
+            <span>{{ match.homeTeam.shortName }}</span>
+          </p>
           <p>{{ match.score.fullTime.home }}</p>
-          <p>-</p>
-          <p>{{ match.score.fullTime.away }}</p>
         </div>
         <div class="away">
           <img :src="match.awayTeam.crest" alt="Time de fora" />
-          <p>{{ match.awayTeam.name }}</p>
+          <p>{{ match.awayTeam.shortName }}</p>
+          <p>{{ match.score.fullTime.away }}</p>
         </div>
+      </div>
+      <div class="datetime">
+        <p v-if="isToday(match.utcDate)">Hoje</p>
+        <p v-else>{{ formatDate(match.utcDate) }}</p>
+        <p>{{ formatHour(match.utcDate) }}</p>
       </div>
     </div>
   </BaseCard>
@@ -35,54 +37,41 @@ defineProps<{
     overflow: hidden;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
     border-radius: 0.5vw 0.5vw 0.5vw 0.5vw;
+    background-color: #fff;
+    width: 26vw;
+    min-height: 11vw;
+    padding: 2vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
 }
 
 .match:hover {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
 }
 
-.head {
-  background-color: #ca0c0c;
-  color: #fff;
-  height: 3vw;
+.home,
+.away {
   display: flex;
-  justify-content: center;
+  justify-content: start;
   align-items: center;
 }
 
-.game {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  background-color: #fff;
-  height: 8vw;
-  align-items: center;
-  padding: 2vw 3vw;
-}
-
-.game img {
+.home img, .away img {
+  width: 2rem;
+  height: 2rem;
   max-width: 3rem;
-  min-width: 3rem;
+  max-height: 3rem;
   object-fit: contain;
 }
 
-.result {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.home p, .away p {
+  margin: 0.75vw 0.5vw;
 }
 
-.result p {
-  color: #ca0c0c;
-  font-weight: bolder;
-  font-size: 1.25rem;
-  margin: 0 0.25vw;
-}
-
-.home,
-.away {
-  text-align: center;
-  align-items: center;
-  font-size: 0.9rem;
-  font-weight: bold;
+.datetime p {
+  font-size: 0.95rem;
+  font-weight: 550;
 }
 </style>
