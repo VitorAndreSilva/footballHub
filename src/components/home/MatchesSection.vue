@@ -1,41 +1,42 @@
 <script setup lang="ts">
-import { computed, onMounted } from 'vue';
-import MatchCard from '../cards/MatchCard.vue';
-import { useMatchStore } from '@/stores/matches.ts';
+import { computed, onMounted } from 'vue'
+import MatchCard from '../cards/MatchCard.vue'
+import { useMatchStore } from '@/stores/matches.ts'
 
 const matchStore = useMatchStore()
 
 onMounted(() => {
-    matchStore.getMatches()
+  matchStore.getMatches()
 })
 
 const matches = computed(() => {
-    return matchStore.matches.slice(-10)
+  return matchStore.matches.slice(-10)
 })
 </script>
 <template>
-    <section class="games-section">
-        <div class="games-card">
-            <MatchCard v-for="match in matches" :key="match.id" :match="match" />
-        </div>
-    </section>
+  <section class="games-section">
+    <h2>Follow all games</h2>
+    <div class="games-card">
+      <MatchCard v-for="match in matches" :key="match.id" :match="match" />
+    </div>
+  </section>
 </template>
 <style scoped>
 .games-section {
-    margin: 1vw 0;
+  margin: 4vw 0;
+  text-align: center;
 }
 .games-card {
-    display:flex;
-    overflow-x:auto;
-    gap:2rem;
-    scroll-behavior:smooth;
-    padding: 0 1vw 1vw 0;
+  display: flex;
+  overflow-x: auto;
+  gap: 2rem;
+  scroll-behavior: smooth;
+  padding: 0 1vw 1vw 0;
 }
 
 /* barra inteira */
 .games-card::-webkit-scrollbar {
   height: 8px;
-
 }
 
 /* trilha */
